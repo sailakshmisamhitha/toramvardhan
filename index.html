@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Mine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #2b1055, #1a1a2e, #3a0f3d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+}
+
+.card {
+  background: #ffe6ea;
+  padding: 28px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 0 30px rgba(180, 90, 255, 0.45);
+}
+
+h2 {
+  color: #b3004b;
+  font-size: 26px;
+}
+
+p {
+  font-size: 20px;
+  color: #3a0f3d;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 10px 22px;
+  font-size: 18px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+}
+
+#yes { background: #ff5da2; color: white; }
+#no  { background: #6c757d; color: white; position: absolute; }
+
+.slide {
+  display: none;
+}
+
+.slide img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.caption {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #6a0040;
+}
+
+.final-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #b3004b;
+  margin-top: 20px;
+}
+
+.song-link {
+  display: none;
+  margin-top: 18px;
+  text-decoration: none;
+  background: #6f2dbd;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 20px;
+}
+
+#replay {
+  display: none;
+  margin-top: 15px;
+  background: #444;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Ram Vardhan <br>My Sri Vaaru ❤️</h2>
+
+  <p id="question">Will you be my Valentine? 💖</p>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes ❤️</button>
+    <button id="no" onclick="noClick()">No 🙈</button>
+  </div>
+
+  <!-- IMAGE SLIDE -->
+  <div class="slide" id="photoSlide">
+    <img src="image.jpg">
+    <div class="caption">
+      Pattu pattu kaaka pattu… yentha pattina padedi ledu😌❤️
+    </div>
+  </div>
+
+  <!-- FINAL SLIDE -->
+  <div class="slide final-text" id="finalSlide">
+    🔒 Nuvvu naatho lifetime ki lock ❤️<br>
+    Vere option ledu 😌
+  </div>
+
+  <a id="songLink" class="song-link"
+     href="https://youtu.be/fEDsGJnlKM0?t=90" target="_blank">
+    🎵 Ee paata mana life ye 💕
+  </a>
+
+  <button id="replay" onclick="replay()">Replay 🔁</button>
+</div>
+
+<script>
+let level = 0;
+let noCount = 0;
+let stage = "questions"; // questions → photo → final
+
+const questions = [
+  "Will you be my Valentine? 💖",
+  "Ee psycho ni 80 years bharinchadaniki ready aa? 😜",
+  "Aa barinchagalava??? 😈",
+  "Yekkuva torture cheyakunda try chestha 😇",
+  "Kani guarantee ivvalenu 😜",
+  "Yedi emaina… I love you 😁❤️"
+];
+
+function yesClick() {
+
+  // QUESTIONS FLOW
+  if (stage === "questions") {
+    if (level < questions.length - 1) {
+      level++;
+      question.innerText = questions[level];
+      noCount = 0;
+    } else {
+      // Move to PHOTO
+      stage = "photo";
+      question.style.display = "none";
+      no.style.display = "none";
+      photoSlide.style.display = "block";
+      yes.innerText = "Next ➡️";
+    }
+    return;
+  }
+
+  // PHOTO → FINAL
+  if (stage === "photo") {
+    stage = "final";
+    photoSlide.style.display = "none";
+    finalSlide.style.display = "block";
+    yes.innerText = "Locked 🔒❤️";
+    yes.disabled = true;
+    songLink.style.display = "inline-block";
+    replay.style.display = "inline-block";
+  }
+}
+
+function noClick() {
+  noCount++;
+  no.style.left = Math.random() * 200 + "px";
+  no.style.top  = Math.random() * 100 + "px";
+  if (noCount > 3) {
+    no.innerText = "Ok Yes 😅";
+    no.onclick = yesClick;
+  }
+}
+
+function replay() {
+  level = 0;
+  noCount = 0;
+  stage = "questions";
+
+  question.style.display = "block";
+  question.innerText = questions[0];
+
+  photoSlide.style.display = "none";
+  finalSlide.style.display = "none";
+  songLink.style.display = "none";
+  replay.style.display = "none";
+
+  yes.innerText = "Yes ❤️";
+  yes.disabled = false;
+
+  no.style.display = "inline-block";
+  no.innerText = "No 🙈";
+  no.onclick = noClick;
+}
+</script>
+
+</body>
+</html>
